@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>IA Manager – Maîtrisez l'IA et les technologies de demain</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #e5f0ff;
+      background: #0f172a;
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(56, 189, 248, 0.35) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 60% at 80% 50%, rgba(30, 64, 175, 0.25) 0%, transparent 45%),
+        radial-gradient(ellipse 60% 80% at 10% 80%, rgba(14, 116, 144, 0.2) 0%, transparent 45%),
+        linear-gradient(180deg, #0c1222 0%, #0f172a 40%, #0b1120 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.7;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      z-index: -1;
+    }
+    #halo {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(30, 58, 95, 0.15) 0%, transparent 50%);
+      filter: blur(60px);
+      top: 0;
+      left: 0;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .hero-page-home {
+      background: linear-gradient(135deg, rgba(26, 27, 38, 0.97) 0%, rgba(30, 30, 40, 0.95) 100%);
+    }
+    .btn-hero-primary {
+      background: #FFC700;
+      color: #1a1b26;
+      box-shadow: 0 4px 20px rgba(255, 199, 0, 0.35);
+    }
+    .btn-hero-primary:hover {
+      background: #ffce1a;
+      box-shadow: 0 6px 24px rgba(255, 199, 0, 0.45);
+    }
+    .btn-hero-secondary {
+      background: #1e1e28;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .btn-hero-secondary:hover {
+      background: #252530;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .nav-link-active { color: #fff; font-weight: 500; }
+    .btn-reserver-nav {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-reserver-nav:hover { background: #3b82f6; }
+    .logo-brain {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glass {
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.22), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(18px);
+    }
+    .chip {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.35), rgba(15, 23, 42, 0.9));
+    }
+    .card-step {
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      border-radius: 1rem;
+    }
+    .card-step:hover {
+      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.08);
+      transform: translateY(-2px);
+    }
+    .card-step.selected {
+      border-color: rgb(56, 189, 248);
+      background: rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.7);
+    }
+    .btn-outline {
+      border: 2px solid rgba(56, 189, 248, 0.7);
+      color: #7dd3fc;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.15);
+    }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .tag-ai {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.15rem 0.55rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-soft {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: rgb(187, 247, 208);
+    }
+    .service-card {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 1rem;
+      transition: all 0.25s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+    }
+    .service-detail { display: none; }
+    .service-detail.open { display: block; }
+    .input-field {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 0.75rem;
+      padding: 0.625rem 1rem;
+      color: #e2e8f0;
+      font-size: 0.875rem;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .input-field::placeholder { color: rgba(148, 163, 184, 0.7); }
+    .filter-cat {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      color: rgba(226, 232, 240, 0.9);
+      transition: all 0.2s;
+    }
+    .filter-cat:hover { background: rgba(51, 65, 85, 0.9); border-color: rgba(100, 116, 139, 0.6); color: #fff; }
+    .filter-cat.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .filter-cat.active.yellow { background: #FFC700; border-color: #fbbf24; color: #1a1b26; }
+    .filter-tool {
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(71, 85, 105, 0.5);
+      color: rgba(226, 232, 240, 0.9);
+      transition: all 0.2s;
+    }
+    .filter-tool:hover { background: rgba(51, 65, 85, 0.9); color: #fff; }
+    .filter-tool.active { background: #FFC700; border-color: #fbbf24; color: #1a1b26; }
+    .card-book { border-radius: 1rem; border: 1px solid rgba(71, 85, 105, 0.5); background: rgba(15, 23, 42, 0.8); overflow: hidden; transition: all 0.25s; }
+    .card-book:hover { border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    .nav-services-active { color: #fff; font-weight: 500; border-bottom: 2px solid #FFC700; padding-bottom: 2px; }
+    .nav-contact-active { color: #FFC700; font-weight: 500; border-bottom: 2px solid #FFC700; padding-bottom: 2px; }
+  </style>
+</head>
+<body>
+<div id="halo"></div>
+
+<div class="min-h-screen flex flex-col">
+  <header class="w-full bg-[#1E1E28] border-b border-white/5 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between">
+      <button type="button" id="header-logo" class="flex items-center gap-3 text-left">
+        <div class="logo-brain flex-shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-[#1a1b26]">
+            <path d="M12 5c-2 0-3.5 1.5-4 3-.5-.5-1.5-1-2.5-1-1.5 0-2.5 1.2-2.5 2.5 0 1.5 1 2.5 2 3v2c0 1 1 2 2 2h1v2h2v-2h2v2h2v-2h1c1 0 2-1 2-2v-2c1-.5 2-1.5 2-3 0-1.3-1-2.5-2.5-2.5-1 0-2 .5-2.5 1-.5-1.5-2-3-4-3z" fill="currentColor" opacity="0.95"/>
+            <path d="M8 11h2v1H8zM14 11h2v1h-2zM10 14h4v1h-4zM11 9H9v1h2V9zM15 9h-2v1h2V9z" fill="currentColor" opacity="0.7"/>
+          </svg>
+        </div>
+        <span class="text-lg font-semibold text-white">IA Manager</span>
+      </button>
+      <nav class="hidden sm:flex items-center gap-6 text-sm">
+        <a href="#accueil" id="nav-accueil" class="nav-link-active text-white">Accueil</a>
+        <a href="#" id="nav-services" class="text-white/80 hover:text-white transition-colors">Formations IA</a>
+        <a href="#" id="nav-books" class="text-white/80 hover:text-white transition-colors">Services</a>
+        <a href="#consultation" id="nav-contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+        <button type="button" id="btn-reserver-nav" class="btn-reserver-nav inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium">
+          <span aria-hidden="true">★</span>
+          Réserver
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ========== PAGE ACCUEIL (scroll) ========== -->
+    <div id="page-home" class="page active">
+      <!-- Hero (comme sur la maquette : fond sombre, grille, contenu à gauche) -->
+      <section id="accueil" class="hero-page-home min-h-[75vh] flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="max-w-3xl">
+          <p class="flex items-center gap-2 text-white text-sm sm:text-base mb-4">
+            <span class="text-[#FFC700]" aria-hidden="true">★</span>
+            Formations & Conseils Expert
+          </p>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white leading-tight mb-4">
+            Maîtrisez l'IA et les<br />
+            <span class="text-[#FFC700]">Technologies de demain</span>
+          </h1>
+          <p class="text-white/90 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed">
+            Des formations personnalisées, des conseils d'expert et des astuces pratiques pour exploiter tout le potentiel des outils numériques accessibles à tous.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button type="button" id="btn-discover-services" class="btn-hero-primary inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold">
+              Découvrir les services
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+            <button type="button" id="btn-rdv-hero" class="btn-hero-secondary inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold">
+              Prendre rendez-vous
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orientation personnalisée -->
+      <section id="orientation" class="max-w-3xl mx-auto px-4 py-12 scroll-mt-24">
+        <div class="glass rounded-2xl p-6 sm:p-8 text-center">
+          <h2 class="text-2xl font-semibold text-slate-50 mb-2">Orientation personnalisée</h2>
+          <p class="text-slate-300/90 text-sm sm:text-base mb-6">
+            Répondez à un questionnaire qui vous orientera vers les IA adaptées à vos besoins (vidéo, écriture, sites, pubs, images…), avec des recommandations de guides et de formations sur mesure.
+          </p>
+          <button type="button" id="btn-start-quiz" class="btn-primary inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-slate-950">
+            Commencer le questionnaire
+          </button>
+        </div>
+      </section>
+
+      <!-- Parcours excellence digitale -->
+      <section id="services" class="max-w-3xl mx-auto px-4 py-12 scroll-mt-24">
+        <h2 class="text-2xl font-semibold text-slate-50 text-center mb-2">Votre parcours vers l'excellence digitale</h2>
+        <p class="text-slate-300/90 text-sm sm:text-base text-center mb-8">
+          Des solutions adaptées à tous les niveaux, du débutant curieux au professionnel en quête d'optimisation.
+        </p>
+
+        <div class="space-y-4">
+          <div class="service-card glass rounded-2xl p-5" data-service="formation">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-slate-50">Formation personnalisée</h3>
+                <p class="text-slate-300/90 text-sm mt-1">Coaching 1:1 ou en petit groupe selon votre objectif (IA générative, vidéo, écriture, sites, pubs, visuels). Tarif horaire ou journée avec réduction.</p>
+              </div>
+              <button type="button" class="service-toggle flex-shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium text-cyan-300 border border-cyan-400/50 hover:bg-cyan-400/10" data-target="formation">
+                En savoir plus
+              </button>
+            </div>
+            <div class="service-detail mt-4 pt-4 border-t border-slate-600/50 text-sm text-slate-300" id="detail-formation">
+              <p class="mb-2">Séances en visio ou en présentiel. Nous définissons ensemble vos objectifs (automatiser des rapports, lancer une chaîne YouTube, créer un site, etc.) et nous mettons en place les bons outils (ChatGPT, Claude, Runway, Midjourney, Copilot…). Tarif horaire à partir de 60 €/h, journée complète avec réduction.</p>
+            </div>
+          </div>
+
+          <div class="service-card glass rounded-2xl p-5" data-service="accompagnement">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-slate-50">Accompagnement sur mesure</h3>
+                <p class="text-slate-300/90 text-sm mt-1">Un suivi adapté à votre métier et à votre niveau : mise en place de workflows, bonnes pratiques, revue de vos réalisations.</p>
+              </div>
+              <button type="button" class="service-toggle flex-shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium text-cyan-300 border border-cyan-400/50 hover:bg-cyan-400/10" data-target="accompagnement">
+                En savoir plus
+              </button>
+            </div>
+            <div class="service-detail mt-4 pt-4 border-t border-slate-600/50 text-sm text-slate-300" id="detail-accompagnement">
+              <p class="mb-2">Après une première session de cadrage, nous construisons ensemble un plan d’action (prompts types, templates, outils à utiliser au quotidien). Idéal pour ancrer l’IA dans vos habitudes de travail.</p>
+            </div>
+          </div>
+
+          <div class="service-card glass rounded-2xl p-5" data-service="astuces">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-slate-50">Astuces et conseils</h3>
+                <p class="text-slate-300/90 text-sm mt-1">Guides ebooks abordables par thème (IA générative, vidéo, écriture, sites, pubs, images) avec fiches pratiques et exemples.</p>
+              </div>
+              <button type="button" class="service-toggle flex-shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium text-cyan-300 border border-cyan-400/50 hover:bg-cyan-400/10" data-target="astuces">
+                En savoir plus
+              </button>
+            </div>
+            <div class="service-detail mt-4 pt-4 border-t border-slate-600/50 text-sm text-slate-300" id="detail-astuces">
+              <p class="mb-2">Chaque guide est un PDF + vidéos courtes : prompts prêts à l’emploi, tutoriels pas à pas, cas d’usage concrets. Prix à partir de 29 € selon le thème. Parfait pour apprendre à son rythme.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <button type="button" id="btn-all-services" class="rounded-xl px-5 py-2.5 text-sm font-medium text-slate-300 border border-slate-600 hover:bg-slate-800/50">
+            Tout afficher / Tout replier
+          </button>
+        </div>
+      </section>
+
+      <!-- CTA Consultation -->
+      <section id="consultation" class="max-w-3xl mx-auto px-4 py-12 scroll-mt-24">
+        <div class="glass rounded-2xl p-6 sm:p-8 text-center">
+          <h2 class="text-xl font-semibold text-slate-50 mb-2">Prêt à transformer votre façon de travailler ?</h2>
+          <p class="text-slate-300/90 text-sm sm:text-base mb-6">
+            Réservez une consultation gratuite de 15 minutes pour échanger sur vos besoins et découvrir comment l’IA peut vous aider.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button type="button" id="btn-reserver-consultation" class="btn-primary inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-slate-950">
+              Réserver ma consultation
+            </button>
+            <a href="mailto:contact@academie-ia.fr" class="btn-outline inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold">
+              Me contacter
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== PAGE BOOKS & COACHING IA (comme sur la photo) ========== -->
+    <div id="page-books-coaching" class="page">
+      <section class="min-h-[40vh] flex flex-col justify-center px-4 py-12 text-center">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">Books & Coaching IA</h1>
+        <p class="text-white/90 text-base sm:text-lg max-w-2xl mx-auto">
+          Des guides accessibles, un coaching personnalisé — pour chaque outil IA, à votre rythme.
+        </p>
+      </section>
+
+      <div class="max-w-6xl mx-auto px-4 pb-16">
+        <!-- Filtres catégories -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" class="filter-cat active yellow flex items-center gap-2" data-cat="tout">
+            <span>★</span> Tout
+          </button>
+          <button type="button" class="filter-cat flex items-center gap-2" data-cat="books">
+            <span>📖</span> Books
+          </button>
+          <button type="button" class="filter-cat flex items-center gap-2" data-cat="coaching">
+            <span>👥</span> Coaching
+          </button>
+          <button type="button" class="filter-cat flex items-center gap-2" data-cat="formations">
+            <span>🧠</span> Formations
+          </button>
+          <button type="button" class="filter-cat flex items-center gap-2" data-cat="astuces">
+            <span>⚡</span> Astuces Tech
+          </button>
+        </div>
+
+        <!-- Filtres par outil IA -->
+        <div class="flex flex-wrap gap-2 mb-8">
+          <button type="button" class="filter-tool active" data-tool="tous">Tous les outils</button>
+          <button type="button" class="filter-tool" data-tool="ChatGPT">ChatGPT</button>
+          <button type="button" class="filter-tool" data-tool="Claude">Claude</button>
+          <button type="button" class="filter-tool" data-tool="Notion AI">Notion AI</button>
+          <button type="button" class="filter-tool" data-tool="Jasper AI">Jasper AI</button>
+          <button type="button" class="filter-tool" data-tool="Descript">Descript</button>
+          <button type="button" class="filter-tool" data-tool="GitHub Copilot">GitHub Copilot</button>
+          <button type="button" class="filter-tool" data-tool="Scholarcy">Scholarcy</button>
+          <button type="button" class="filter-tool" data-tool="Midjourney">Midjourney</button>
+          <button type="button" class="filter-tool" data-tool="DALL-E">DALL-E</button>
+          <button type="button" class="filter-tool" data-tool="Runway ML">Runway ML</button>
+          <button type="button" class="filter-tool" data-tool="Synthesia">Synthesia</button>
+        </div>
+
+        <!-- Grille de cartes -->
+        <div id="books-coaching-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 pb-8">
+        <button type="button" id="btn-books-back" class="rounded-xl px-5 py-2.5 text-sm font-medium text-slate-300 border border-slate-600 hover:bg-slate-800/50">← Retour à l'accueil</button>
+      </div>
+    </div>
+
+    <!-- ========== QUESTIONNAIRE : Métier ========== -->
+    <section id="page-job" class="page max-w-3xl mx-auto px-4 py-8">
+      <div class="mb-6">
+        <span class="text-xs text-slate-400 uppercase tracking-wider">Question 1 / 2</span>
+        <h2 class="text-xl sm:text-2xl font-semibold text-slate-50 mt-1">Quel est ton métier ?</h2>
+        <p class="text-slate-300/90 text-sm mt-1">Choisis l’option qui te correspond le mieux.</p>
+      </div>
+      <div id="job-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="Étudiant"><span class="text-2xl">🎓</span><span class="font-medium text-slate-100">Étudiant</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="Entrepreneur / Indépendant"><span class="text-2xl">💼</span><span class="font-medium text-slate-100">Entrepreneur / Indépendant</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="Salarié (bureaux, administratif)"><span class="text-2xl">📋</span><span class="font-medium text-slate-100">Salarié (bureaux, administratif)</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="Marketing / Communication"><span class="text-2xl">📢</span><span class="font-medium text-slate-100">Marketing / Communication</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="Créateur de contenu"><span class="text-2xl">🎬</span><span class="font-medium text-slate-100">Créateur de contenu</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="Développeur / Tech"><span class="text-2xl">💻</span><span class="font-medium text-slate-100">Développeur / Tech</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="Prof / Formateur"><span class="text-2xl">📚</span><span class="font-medium text-slate-100">Prof / Formateur</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="Autre"><span class="text-2xl">✨</span><span class="font-medium text-slate-100">Autre</span></div>
+      </div>
+      <div class="mt-8 flex justify-end">
+        <button type="button" id="btn-next-objective" disabled class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-950 opacity-60 cursor-not-allowed">Suivant</button>
+      </div>
+    </section>
+
+    <!-- ========== QUESTIONNAIRE : Objectif ========== -->
+    <section id="page-objective" class="page max-w-3xl mx-auto px-4 py-8">
+      <div class="mb-6">
+        <span class="text-xs text-slate-400 uppercase tracking-wider">Question 2 / 2</span>
+        <h2 class="text-xl sm:text-2xl font-semibold text-slate-50 mt-1">Pourquoi veux-tu utiliser l’IA ?</h2>
+        <p class="text-slate-300/90 text-sm mt-1">Choisis ton objectif principal.</p>
+      </div>
+      <div id="objective-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="generative"><span class="text-2xl">🤖</span><span class="font-medium text-slate-100">Comprendre & utiliser l’IA générative (texte, idées)</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="videos"><span class="text-2xl">🎥</span><span class="font-medium text-slate-100">Faire des vidéos (YouTube, TikTok, formation…)</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="writing"><span class="text-2xl">✍️</span><span class="font-medium text-slate-100">Écrire (rapports, CV, mails, contenus pro)</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="webapp"><span class="text-2xl">🌐</span><span class="font-medium text-slate-100">Créer un site web ou une application</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="ads"><span class="text-2xl">📣</span><span class="font-medium text-slate-100">Faire des pubs & campagnes marketing</span></div>
+        <div class="card-step glass p-4 flex items-center gap-3" data-value="images"><span class="text-2xl">🖼️</span><span class="font-medium text-slate-100">Créer des images, logos, visuels</span></div>
+      </div>
+      <div class="mt-8 flex justify-between">
+        <button type="button" id="btn-back-job" class="rounded-xl px-5 py-2.5 text-sm font-medium text-slate-300 border border-slate-600 hover:bg-slate-800/50">Retour</button>
+        <button type="button" id="btn-see-results" disabled class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-950 opacity-60 cursor-not-allowed">Voir mes recommandations</button>
+      </div>
+    </section>
+
+    <!-- ========== RÉSULTATS (ebook + formation avec boutons Acheter / Réserver) ========== -->
+    <section id="page-results" class="page max-w-3xl mx-auto px-4 py-8">
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 badge-soft rounded-full px-3 py-1 text-xs mb-3">Recommandations pour toi</div>
+        <h2 class="text-xl sm:text-2xl font-semibold text-slate-50">Formation & coaching personnalisés</h2>
+        <p class="text-slate-300/90 text-sm mt-1" id="results-intro"></p>
+      </div>
+
+      <div class="glass rounded-2xl p-5 mb-6 border border-slate-600/50">
+        <h3 class="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-3">IA recommandées pour toi</h3>
+        <div id="results-tools" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-5 mb-6 border border-slate-600/50">
+        <h3 class="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-2">Ton guide ebook</h3>
+        <div id="results-ebook" class="text-slate-200 text-sm space-y-2"></div>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <span id="results-ebook-price" class="text-emerald-300 font-semibold"></span>
+          <button type="button" id="btn-buy-ebook" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold text-slate-950">Acheter le guide</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5 mb-6 border border-slate-600/50">
+        <h3 class="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-3">Formation & coaching personnalisé</h3>
+        <div id="results-coaching" class="text-slate-200 text-sm space-y-2"></div>
+        <ul id="results-tariffs" class="mt-3 space-y-1 text-sm text-slate-300"></ul>
+        <div class="mt-4">
+          <button type="button" id="btn-reserver-formation" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold text-slate-950">Réserver une formation</button>
+        </div>
+      </div>
+
+      <button type="button" id="btn-restart" class="rounded-xl px-5 py-2.5 text-sm font-medium text-slate-300 border border-slate-600 hover:bg-slate-800/50">Refaire le questionnaire</button>
+    </section>
+
+    <!-- ========== PAGE RÉSERVATION – Demande de réservation (comme sur la capture) ========== -->
+    <section id="page-booking" class="page max-w-2xl mx-auto px-4 py-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-8" style="color: rgba(148, 199, 255, 0.95);">Demande de réservation</h2>
+
+      <form id="form-booking" class="space-y-5">
+        <input type="hidden" id="booking-interest" name="interest" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="booking-nom-complet" class="block text-sm font-medium text-slate-200 mb-1.5">Nom complet *</label>
+            <input type="text" id="booking-nom-complet" name="nom_complet" required class="input-field" placeholder="Votre nom" />
+          </div>
+          <div>
+            <label for="booking-email" class="block text-sm font-medium text-slate-200 mb-1.5">Email *</label>
+            <input type="email" id="booking-email" name="email" required class="input-field" placeholder="votre@email.com" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="booking-tel" class="block text-sm font-medium text-slate-200 mb-1.5">Téléphone</label>
+            <input type="tel" id="booking-tel" name="tel" class="input-field" placeholder="+33 6 00 00 00 00" />
+          </div>
+          <div>
+            <label for="booking-service" class="block text-sm font-medium text-slate-200 mb-1.5">Service souhaité</label>
+            <select id="booking-service" name="service" class="input-field">
+              <option value="">Sélectionnez un service</option>
+              <option value="Consultation 15 min gratuite">Consultation 15 min gratuite</option>
+              <option value="Formation IA générative">Formation IA générative</option>
+              <option value="Formation Vidéo IA">Formation Vidéo IA</option>
+              <option value="Coaching personnalisé (1:1)">Coaching personnalisé (1:1)</option>
+              <option value="Formation Création site / app">Formation Création site / app</option>
+              <option value="Coaching Images IA">Coaching Images IA</option>
+              <option value="Coaching Marketing IA">Coaching Marketing IA</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="booking-date" class="block text-sm font-medium text-slate-200 mb-1.5">Date souhaitée</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">📅</span>
+            <input type="date" id="booking-date" name="date" class="input-field pl-10" />
+          </div>
+        </div>
+        <div>
+          <label for="booking-creneau" class="block text-sm font-medium text-slate-200 mb-1.5">Créneau horaire souhaité</label>
+          <select id="booking-creneau" name="creneau" class="input-field">
+            <option value="">Choisir un créneau</option>
+            <option value="09h - 10h">09h - 10h</option>
+            <option value="10h - 11h">10h - 11h</option>
+            <option value="11h - 12h">11h - 12h</option>
+            <option value="14h - 15h">14h - 15h</option>
+            <option value="15h - 16h">15h - 16h</option>
+            <option value="16h - 17h">16h - 17h</option>
+          </select>
+        </div>
+        <div>
+          <label for="booking-message" class="block text-sm font-medium text-slate-200 mb-1.5">Message</label>
+          <textarea id="booking-message" name="message" rows="4" class="input-field resize-none" placeholder="Décrivez vos besoins et objectifs..."></textarea>
+        </div>
+        <div class="text-center pt-2">
+          <button type="submit" class="btn-hero-primary inline-flex items-center justify-center gap-2 rounded-xl px-8 py-3.5 text-sm font-semibold text-slate-950">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            Envoyer ma demande
+          </button>
+          <button type="button" id="btn-booking-back" class="ml-4 rounded-xl px-5 py-2.5 text-sm font-medium text-slate-300 border border-slate-600 hover:bg-slate-800/50">Retour</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== PAGE RÉSERVATION SUCCESS ========== -->
+    <section id="page-booking-success" class="page max-w-2xl mx-auto px-4 py-12 text-center">
+      <div class="glass rounded-2xl p-8">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center mx-auto mb-4 text-2xl text-emerald-400">✓</div>
+        <h2 class="text-xl font-semibold text-slate-50 mb-2">Demande enregistrée</h2>
+        <p class="text-slate-300/90 text-sm mb-2">Nous avons bien pris en compte votre demande de réservation.</p>
+        <p class="text-slate-300/90 text-sm mb-4">Un email de confirmation vous a été envoyé à <strong id="booking-success-email" class="text-cyan-200"></strong>.</p>
+        <p class="text-slate-400 text-xs">Nous vous recontacterons rapidement pour confirmer le créneau.</p>
+        <button type="button" id="btn-back-after-booking" class="mt-6 btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-950">Retour à l'accueil</button>
+      </div>
+    </section>
+
+    <!-- ========== PAGE ACHAT (ebook) ========== -->
+    <section id="page-purchase" class="page max-w-2xl mx-auto px-4 py-8">
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold text-slate-50">Acheter le guide</h2>
+        <p class="text-slate-300/90 text-sm mt-1" id="purchase-product-name"></p>
+        <p class="text-emerald-300 font-semibold mt-1" id="purchase-product-price"></p>
+      </div>
+
+      <form id="form-purchase" class="glass rounded-2xl p-6 space-y-4">
+        <div>
+          <label for="purchase-nom" class="block text-xs font-medium text-slate-300 mb-1">Nom *</label>
+          <input type="text" id="purchase-nom" name="nom" required class="input-field" placeholder="Votre nom" />
+        </div>
+        <div>
+          <label for="purchase-prenom" class="block text-xs font-medium text-slate-300 mb-1">Prénom *</label>
+          <input type="text" id="purchase-prenom" name="prenom" required class="input-field" placeholder="Votre prénom" />
+        </div>
+        <div>
+          <label for="purchase-email" class="block text-xs font-medium text-slate-300 mb-1">Email * (réception du guide)</label>
+          <input type="email" id="purchase-email" name="email" required class="input-field" placeholder="vous@email.com" />
+        </div>
+        <div class="pt-2 flex gap-3">
+          <button type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-950">Payer et recevoir le guide</button>
+          <button type="button" id="btn-purchase-back" class="rounded-xl px-5 py-2.5 text-sm font-medium text-slate-300 border border-slate-600 hover:bg-slate-800/50">Retour</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== PAGE ACHAT SUCCESS ========== -->
+    <section id="page-purchase-success" class="page max-w-2xl mx-auto px-4 py-12 text-center">
+      <div class="glass rounded-2xl p-8">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center mx-auto mb-4 text-2xl text-emerald-400">✓</div>
+        <h2 class="text-xl font-semibold text-slate-50 mb-2">Merci pour votre achat</h2>
+        <p class="text-slate-300/90 text-sm mb-2">Votre paiement a bien été enregistré.</p>
+        <p class="text-slate-300/90 text-sm mb-4">Vous recevrez le guide par email à <strong id="purchase-success-email" class="text-cyan-200"></strong> sous quelques minutes.</p>
+        <button type="button" id="btn-back-after-purchase" class="mt-6 btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-950">Retour à l'accueil</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const TOOL_LOGO = { ChatGPT: "CG", Claude: "CL", "Notion AI": "NO", Scholarcy: "SC", "Jasper AI": "JA", Descript: "DS", "GitHub Copilot": "CO", "Runway ML": "RW", Synthesia: "SY", Midjourney: "MJ", "DALL-E": "DA", Base44: "B4", Emergent: "EM", Replit: "RP", "Wix ADI": "WX", "Builder AI": "BA", "Copy.ai": "CP", tous: "★" };
+  const TOOL_COLOR = { ChatGPT: "#10a37f", Claude: "#d97757", "Notion AI": "#fff", Scholarcy: "#3b82f6", "Jasper AI": "#f59e0b", Descript: "#8b5cf6", "GitHub Copilot": "#6e5494", "Runway ML": "#ec4899", Synthesia: "#06b6d4", Midjourney: "#6366f1", "DALL-E": "#10a37f", Base44: "#3b82f6", Emergent: "#f97316", Replit: "#f97316", "Wix ADI": "#0c6efc", "Builder AI": "#22c55e", "Copy.ai": "#8b5cf6", tous: "#94a3b8" };
+
+  const GROUPS_BOOKS = [
+    { id: "b1", type: "books", groupName: "IA génératives (texte & idées)", tools: ["ChatGPT", "Claude", "Notion AI", "Scholarcy"], desc: "Guides pour maîtriser ChatGPT, Claude, Notion AI et Scholarcy au quotidien.", price: "29 €", popular: true },
+    { id: "b2", type: "books", groupName: "IA Vidéo", tools: ["Runway ML", "Synthesia", "Descript"], desc: "Vidéos, montage, avatars et voix IA : Runway, Synthesia, Descript.", price: "39 €", popular: false },
+    { id: "b3", type: "books", groupName: "IA Images", tools: ["Midjourney", "DALL-E"], desc: "Génération d'images, logos et visuels avec Midjourney et DALL-E.", price: "29 €", popular: false },
+    { id: "b4", type: "books", groupName: "Création site & app", tools: ["GitHub Copilot", "Base44", "Emergent", "Replit"], desc: "Créer des sites et apps avec Copilot, Base44, Emergent et Replit.", price: "49 €", popular: false },
+    { id: "b5", type: "books", groupName: "Marketing & pubs", tools: ["Jasper AI", "Copy.ai"], desc: "Contenus marketing et campagnes avec Jasper et Copy.ai.", price: "39 €", popular: false }
+  ];
+  const GROUPS_COACHING = [
+    { id: "c1", type: "coaching", groupName: "Coaching IA générative", tools: ["ChatGPT", "Claude"], desc: "Texte, idées, organisation : ChatGPT et Claude pour votre travail.", price: "70 €/h", popular: true },
+    { id: "c2", type: "coaching", groupName: "Coaching Vidéo IA", tools: ["Runway ML", "Synthesia", "Descript"], desc: "Pipeline vidéo complet : de l'idée au montage.", price: "80 €/h", popular: false },
+    { id: "c3", type: "coaching", groupName: "Coaching Images IA", tools: ["Midjourney", "DALL-E"], desc: "Images, logos et visuels pour vos projets.", price: "70 €/h", popular: false },
+    { id: "c4", type: "coaching", groupName: "Coaching Création site & app", tools: ["GitHub Copilot", "Base44", "Replit"], desc: "Sites et apps avec l'IA : Copilot, Base44, Replit.", price: "90 €/h", popular: false },
+    { id: "c5", type: "coaching", groupName: "Coaching Marketing IA", tools: ["Jasper AI", "Copy.ai"], desc: "Pubs et campagnes avec Jasper et Copy.ai.", price: "85 €/h", popular: false }
+  ];
+  const DATA_FORMATIONS = [
+    { id: 18, type: "formations", title: "Formation IA générative", tools: ["ChatGPT", "Claude"], desc: "Session groupe : bases de ChatGPT et Claude.", price: "À partir de 49 €", popular: false },
+    { id: 19, type: "formations", title: "Formation Vidéo IA", tools: ["Runway ML", "Synthesia", "Descript"], desc: "Runway, Synthesia, Descript en une journée.", price: "À partir de 99 €", popular: false }
+  ];
+  const DATA_ASTUCES = [
+    { id: 20, type: "astuces", title: "Guide Outils No Code", tools: ["tous"], desc: "Créez des applications et automatisez sans savoir coder.", price: "39 €", popular: false },
+    { id: 21, type: "astuces", title: "Masterclass Productivité iPhone / Mac", tools: ["tous"], desc: "Découvrez les fonctionnalités cachées de vos appareils Apple pour gagner 2h par jour.", price: "29 €", popular: true }
+  ];
+
+  function renderLogoStrip(tools) {
+    if (!tools || !tools.length) return "";
+    return tools.map((t) => {
+      const label = TOOL_LOGO[t] || t.slice(0, 2);
+      const bg = TOOL_COLOR[t] || "#475569";
+      return '<span class="inline-flex w-9 h-9 rounded-lg items-center justify-center text-xs font-bold text-white border border-white/20" style="background:' + bg + '" title="' + t + '">' + label + "</span>";
+    }).join("");
+  }
+
+  const ALL_GROUPS = [...GROUPS_BOOKS, ...GROUPS_COACHING];
+  const ALL_ITEMS = [...ALL_GROUPS.map((g) => ({ ...g, title: g.groupName })), ...DATA_FORMATIONS, ...DATA_ASTUCES];
+
+  let filterCat = "tout";
+  let filterTool = "tous";
+
+  function filterItemsByTool(items, hasToolsArray) {
+    if (filterTool === "tous") return items;
+    if (hasToolsArray) return items.filter((i) => i.tools && (i.tools.includes(filterTool) || i.tools.includes("tous")));
+    return items;
+  }
+
+  function renderBooksCoachingGrid() {
+    const grid = document.getElementById("books-coaching-grid");
+    if (!grid) return;
+    let items = [];
+    if (filterCat === "books") items = filterItemsByTool(GROUPS_BOOKS, true);
+    else if (filterCat === "coaching") items = filterItemsByTool(GROUPS_COACHING, true);
+    else if (filterCat === "formations") items = filterItemsByTool(DATA_FORMATIONS, true);
+    else if (filterCat === "astuces") items = filterItemsByTool(DATA_ASTUCES, true);
+    else items = filterItemsByTool([...GROUPS_BOOKS, ...GROUPS_COACHING, ...DATA_FORMATIONS, ...DATA_ASTUCES], true);
+
+    grid.innerHTML = items
+      .map((item) => {
+        const name = item.groupName || item.title;
+        const tools = item.tools || [];
+        const logoStrip = renderLogoStrip(tools);
+        return `
+      <article class="card-book glass overflow-hidden">
+        <div class="p-4 bg-slate-800/50 border-b border-slate-600/50 flex flex-wrap gap-2 items-center justify-center min-h-[72px]">
+          ${logoStrip}
+        </div>
+        <div class="p-5">
+          ${item.popular ? '<span class="inline-block mb-2 px-2 py-0.5 rounded text-xs font-semibold bg-[#FFC700]/20 text-[#FFC700] border border-[#FFC700]/40">Populaire</span>' : ""}
+          <h3 class="font-semibold text-slate-50 text-lg mb-1">${name}</h3>
+          <p class="text-slate-300/90 text-sm mb-3">${item.desc}</p>
+          <p class="text-emerald-300 font-semibold text-sm">${item.price}</p>
+          <div class="mt-3 flex gap-2">
+            ${item.type === "books" || item.type === "astuces" ? '<button type="button" class="book-card-buy rounded-lg px-3 py-1.5 text-xs font-medium bg-[#2563eb] text-white hover:bg-[#3b82f6]" data-id="' + item.id + '">Acheter</button>' : ""}
+            ${item.type === "coaching" || item.type === "formations" ? '<button type="button" class="book-card-book rounded-lg px-3 py-1.5 text-xs font-medium bg-slate-600 text-white hover:bg-slate-500" data-id="' + item.id + '">Réserver</button>' : ""}
+          </div>
+        </div>
+      </article>`;
+      })
+      .join("");
+
+    grid.querySelectorAll(".book-card-buy").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const item = [...GROUPS_BOOKS, ...GROUPS_COACHING, ...DATA_FORMATIONS, ...DATA_ASTUCES].find((i) => String(i.id) === String(id));
+        if (item) {
+          document.getElementById("purchase-product-name").textContent = item.groupName || item.title;
+          document.getElementById("purchase-product-price").textContent = item.price;
+          document.getElementById("form-purchase").reset();
+          showPage("page-purchase");
+        }
+      });
+    });
+    grid.querySelectorAll(".book-card-book").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const item = [...GROUPS_BOOKS, ...GROUPS_COACHING, ...DATA_FORMATIONS, ...DATA_ASTUCES].find((i) => String(i.id) === String(id));
+        if (item) {
+          const name = item.groupName || item.title;
+          document.getElementById("booking-interest").value = name;
+          const sel = document.getElementById("booking-service");
+          if (sel) {
+            const opt = Array.from(sel.options).find((o) => o.value && name.toLowerCase().includes(o.value.toLowerCase().slice(0, 12)));
+            sel.value = opt ? opt.value : "Coaching personnalisé (1:1)";
+          }
+          document.getElementById("booking-message").value = "Je suis intéressé(e) par : " + name;
+          showPage("page-booking");
+          setNavActive("page-booking");
+          setBookingDateMin();
+        }
+      });
+    });
+  }
+
+  function setNavActive(page) {
+    document.querySelectorAll("nav a[id^='nav-']").forEach((a) => {
+      a.classList.remove("nav-link-active", "nav-services-active", "nav-contact-active");
+      a.classList.add("text-white/80");
+    });
+    if (page === "page-home") {
+      document.getElementById("nav-accueil").classList.add("nav-link-active");
+      document.getElementById("nav-accueil").classList.remove("text-white/80");
+    } else if (page === "page-books-coaching") {
+      document.getElementById("nav-books").classList.add("nav-services-active");
+      document.getElementById("nav-books").classList.remove("text-white/80");
+    } else if (page === "page-booking") {
+      const contact = document.getElementById("nav-contact");
+      if (contact) { contact.classList.add("nav-contact-active"); contact.classList.remove("text-white/80"); }
+    }
+  }
+
+  document.getElementById("btn-discover-services").addEventListener("click", () => {
+    showPage("page-books-coaching");
+    setNavActive("page-books-coaching");
+    renderBooksCoachingGrid();
+  });
+  document.getElementById("nav-services").addEventListener("click", (e) => {
+    e.preventDefault();
+    showPage("page-books-coaching");
+    setNavActive("page-books-coaching");
+    renderBooksCoachingGrid();
+  });
+  document.getElementById("nav-books").addEventListener("click", (e) => {
+    e.preventDefault();
+    showPage("page-books-coaching");
+    setNavActive("page-books-coaching");
+    renderBooksCoachingGrid();
+  });
+  document.getElementById("btn-books-back").addEventListener("click", () => {
+    showPage("page-home");
+    setNavActive("page-home");
+  });
+
+  document.querySelectorAll(".filter-cat").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-cat").forEach((b) => b.classList.remove("active", "yellow"));
+      btn.classList.add("active");
+      if (btn.dataset.cat === "tout") btn.classList.add("yellow");
+      filterCat = btn.dataset.cat;
+      renderBooksCoachingGrid();
+    });
+  });
+  document.querySelectorAll(".filter-tool").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-tool").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterTool = btn.dataset.tool;
+      renderBooksCoachingGrid();
+    });
+  });
+
+  const IA_GROUPS = {
+    generative: {
+      title: "IA génératives (texte, idées)",
+      tools: ["ChatGPT", "Claude", "Notion AI", "Scholarcy"],
+      ebook: { name: "Guide – IA générative pour tous", content: "Bases de l’IA générative, prompts efficaces, automatiser tes tâches avec ChatGPT et Claude. PDF + vidéos courtes.", price: 29 },
+      coaching: { hourly: 70, daily: 490, note: "Mise en place de tes workflows IA (emails, organisation, idées)." }
+    },
+    videos: {
+      title: "IA pour la vidéo",
+      tools: ["Runway ML", "Pika", "Synthesia", "Descript"],
+      ebook: { name: "Guide – Vidéo IA : de l’idée à la vidéo publiée", content: "Scénario, montage (Descript), voix-off et avatars (Synthesia), effets (Runway, Pika). PDF + exemples.", price: 39 },
+      coaching: { hourly: 80, daily: 540, note: "On crée ensemble ton pipeline vidéo (YouTube, shorts, formation…)." }
+    },
+    writing: {
+      title: "IA pour l’écriture pro",
+      tools: ["Claude", "ChatGPT", "Grammarly", "Wordtune"],
+      ebook: { name: "Guide – Écriture assistée par IA", content: "Rapports, mails, CV, LinkedIn : structure, style, prompts prêts à l’emploi. PDF + fiches pratiques.", price: 29 },
+      coaching: { hourly: 60, daily: 420, note: "Modèles de mails, rapports et CV optimisés avec l’IA." }
+    },
+    webapp: {
+      title: "IA pour sites & apps",
+      tools: ["Wix ADI", "Builder AI", "GitHub Copilot", "Replit Ghostwriter"],
+      ebook: { name: "Guide – Créer ton site ou app avec l’IA", content: "Choisir la bonne IA, structurer ton projet, maquette, mise en ligne. PDF + tutoriels.", price: 49 },
+      coaching: { hourly: 90, daily: 620, note: "On conçoit et construit ensemble ton site ou ton app." }
+    },
+    ads: {
+      title: "IA pour pubs & campagnes",
+      tools: ["Jasper", "Copy.ai", "AdCreative AI", "Surfer SEO", "Runway / Synthesia (vidéos pub)"],
+      ebook: { name: "Guide – Lancer tes pubs avec l’IA", content: "De l’idée à l’annonce (textes, visuels, vidéos pub), SEO. PDF + templates.", price: 39 },
+      coaching: { hourly: 85, daily: 580, note: "Tunnel pub complet et automatisation de la création." }
+    },
+    images: {
+      title: "IA pour images & logos",
+      tools: ["Midjourney", "DALL·E", "Leonardo AI", "Canva AI"],
+      ebook: { name: "Guide – Créer ton univers visuel avec l’IA", content: "Logos, bannières, miniatures, templates. Prompts et bonnes pratiques. PDF + galerie.", price: 29 },
+      coaching: { hourly: 70, daily: 490, note: "Kit de marque (logo, palette, templates) avec l’IA." }
+    }
+  };
+
+  let selectedJob = null;
+  let selectedObjective = null;
+
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+    const page = document.getElementById(id);
+    if (page) page.classList.add("active");
+    if (id === "page-home") window.scrollTo(0, 0);
+  }
+
+  function enableBtn(btn, enabled) {
+    if (!btn) return;
+    btn.disabled = !enabled;
+    btn.classList.toggle("opacity-60", !enabled);
+    btn.classList.toggle("cursor-not-allowed", !enabled);
+  }
+
+  document.getElementById("header-logo").addEventListener("click", () => {
+    showPage("page-home");
+    setNavActive("page-home");
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const href = a.getAttribute("href");
+      if (href === "#") return;
+      e.preventDefault();
+      showPage("page-home");
+      setNavActive("page-home");
+      const id = href.slice(1);
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    });
+  });
+
+  document.getElementById("btn-rdv-hero").addEventListener("click", () => {
+    document.getElementById("booking-interest").value = "Consultation 15 min gratuite";
+    const sel = document.getElementById("booking-service");
+    if (sel) sel.value = "Consultation 15 min gratuite";
+    showPage("page-booking");
+    setNavActive("page-booking");
+    setBookingDateMin();
+  });
+
+  document.getElementById("btn-reserver-nav").addEventListener("click", () => {
+    document.getElementById("booking-interest").value = "Consultation 15 min gratuite";
+    const sel = document.getElementById("booking-service");
+    if (sel) sel.value = "Consultation 15 min gratuite";
+    showPage("page-booking");
+    setNavActive("page-booking");
+    setBookingDateMin();
+  });
+
+  document.getElementById("btn-reserver-consultation").addEventListener("click", () => {
+    document.getElementById("booking-interest").value = "Consultation 15 min gratuite";
+    const sel = document.getElementById("booking-service");
+    if (sel) sel.value = "Consultation 15 min gratuite";
+    showPage("page-booking");
+    setNavActive("page-booking");
+    setBookingDateMin();
+  });
+  function setBookingDateMin() {
+    const dateEl = document.getElementById("booking-date");
+    if (dateEl) dateEl.min = new Date().toISOString().slice(0, 10);
+  }
+
+  document.querySelectorAll(".service-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-target");
+      const detail = document.getElementById("detail-" + target);
+      if (!detail) return;
+      const isOpen = detail.classList.toggle("open");
+      btn.textContent = isOpen ? "Replier" : "En savoir plus";
+    });
+  });
+
+  document.getElementById("btn-all-services").addEventListener("click", () => {
+    const details = document.querySelectorAll(".service-detail");
+    const allOpen = Array.from(details).every((d) => d.classList.contains("open"));
+    details.forEach((d) => d.classList.toggle("open", !allOpen));
+    document.querySelectorAll(".service-toggle").forEach((b) => {
+      b.textContent = !allOpen ? "Replier" : "En savoir plus";
+    });
+    document.getElementById("btn-all-services").textContent = !allOpen ? "Tout replier" : "Tout afficher";
+  });
+
+  document.getElementById("btn-start-quiz").addEventListener("click", () => {
+    showPage("page-job");
+    selectedJob = null;
+    selectedObjective = null;
+    document.querySelectorAll(".card-step").forEach((c) => c.classList.remove("selected"));
+    enableBtn(document.getElementById("btn-next-objective"), false);
+    enableBtn(document.getElementById("btn-see-results"), false);
+  });
+
+  document.getElementById("job-options").addEventListener("click", (e) => {
+    const card = e.target.closest(".card-step");
+    if (!card) return;
+    document.querySelectorAll("#job-options .card-step").forEach((c) => c.classList.remove("selected"));
+    card.classList.add("selected");
+    selectedJob = card.dataset.value;
+    enableBtn(document.getElementById("btn-next-objective"), true);
+  });
+
+  document.getElementById("btn-next-objective").addEventListener("click", () => {
+    if (!selectedJob) return;
+    showPage("page-objective");
+    selectedObjective = null;
+    document.querySelectorAll("#objective-options .card-step").forEach((c) => c.classList.remove("selected"));
+    enableBtn(document.getElementById("btn-see-results"), false);
+  });
+
+  document.getElementById("objective-options").addEventListener("click", (e) => {
+    const card = e.target.closest(".card-step");
+    if (!card) return;
+    document.querySelectorAll("#objective-options .card-step").forEach((c) => c.classList.remove("selected"));
+    card.classList.add("selected");
+    selectedObjective = card.dataset.value;
+    enableBtn(document.getElementById("btn-see-results"), true);
+  });
+
+  document.getElementById("btn-back-job").addEventListener("click", () => showPage("page-job"));
+
+  document.getElementById("btn-see-results").addEventListener("click", () => {
+    if (!selectedObjective) return;
+    showPage("page-results");
+    fillResults();
+  });
+
+  function fillResults() {
+    const g = IA_GROUPS[selectedObjective];
+    if (!g) return;
+
+    document.getElementById("results-intro").textContent =
+      "En tant que " + selectedJob + ", voici les IA et offres adaptées à ton objectif.";
+
+    document.getElementById("results-tools").innerHTML = g.tools
+      .map((t) => '<span class="tag-ai bg-slate-800/80 border-slate-500/80 text-xs px-2.5 py-1">' + t + "</span>")
+      .join("");
+
+    const ebook = g.ebook;
+    document.getElementById("results-ebook").innerHTML =
+      "<p class=\"font-semibold text-slate-50\">" + ebook.name + "</p><p class=\"text-slate-300\">" + ebook.content + "</p>";
+    document.getElementById("results-ebook-price").textContent = ebook.price + " €";
+
+    document.getElementById("results-coaching").innerHTML = "<p class=\"text-slate-300\">" + g.coaching.note + "</p>";
+    document.getElementById("results-tariffs").innerHTML =
+      "<li>Tarif horaire : <strong class=\"text-emerald-300\">" + g.coaching.hourly + " €/h</strong></li>" +
+      "<li>Journée complète (réduction) : <strong class=\"text-emerald-300\">" + g.coaching.daily + " €</strong></li>";
+  }
+
+  document.getElementById("btn-buy-ebook").addEventListener("click", () => {
+    const g = IA_GROUPS[selectedObjective];
+    if (!g) return;
+    document.getElementById("purchase-product-name").textContent = g.ebook.name;
+    document.getElementById("purchase-product-price").textContent = g.ebook.price + " €";
+    document.getElementById("form-purchase").reset();
+    showPage("page-purchase");
+  });
+
+  document.getElementById("btn-reserver-formation").addEventListener("click", () => {
+    const g = IA_GROUPS[selectedObjective];
+    document.getElementById("booking-interest").value = g ? g.title : "Formation";
+    const sel = document.getElementById("booking-service");
+    if (sel) sel.value = g && g.title.includes("générative") ? "Formation IA générative" : g && g.title.includes("Vidéo") ? "Formation Vidéo IA" : "Coaching personnalisé (1:1)";
+    document.getElementById("booking-message").value = g ? "Je souhaite réserver une formation : " + g.title : "";
+    showPage("page-booking");
+    setNavActive("page-booking");
+    setBookingDateMin();
+  });
+
+  document.getElementById("form-booking").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("booking-email").value;
+    document.getElementById("booking-success-email").textContent = email;
+    showPage("page-booking-success");
+  });
+
+  document.getElementById("btn-booking-back").addEventListener("click", () => { showPage("page-home"); setNavActive("page-home"); });
+  document.getElementById("btn-back-after-booking").addEventListener("click", () => { showPage("page-home"); setNavActive("page-home"); });
+
+  document.getElementById("form-purchase").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("purchase-email").value;
+    document.getElementById("purchase-success-email").textContent = email;
+    showPage("page-purchase-success");
+  });
+
+  document.getElementById("btn-purchase-back").addEventListener("click", () => { showPage("page-results"); setNavActive("page-home"); });
+  document.getElementById("btn-back-after-purchase").addEventListener("click", () => { showPage("page-home"); setNavActive("page-home"); });
+
+  document.getElementById("btn-restart").addEventListener("click", () => {
+    selectedJob = null;
+    selectedObjective = null;
+    document.querySelectorAll(".card-step").forEach((c) => c.classList.remove("selected"));
+    enableBtn(document.getElementById("btn-next-objective"), false);
+    enableBtn(document.getElementById("btn-see-results"), false);
+    showPage("page-home");
+    setNavActive("page-home");
+  });
+</script>
+</body>
+</html>
